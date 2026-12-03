@@ -7,6 +7,7 @@ const elSelectSala = document.querySelector('select[name="salaId"]');
 const elReservas = document.getElementById('reservas');
 const elForm = document.getElementById('form-reserva');
 const elMensagem = document.getElementById('mensagem');
+const elBotaoReservar = elForm.querySelector('button[type="submit"]');
 
 let salas = [];
 
@@ -83,6 +84,7 @@ elForm.addEventListener('submit', async (evento) => {
     fim: `${f.get('data')}T${f.get('horaFim')}`
   };
 
+  elBotaoReservar.disabled = true; // evita reserva duplicada por clique duplo
   try {
     await api('/api/reservas', {
       method: 'POST',
@@ -97,6 +99,8 @@ elForm.addEventListener('submit', async (evento) => {
   } catch (erro) {
     elMensagem.textContent = erro.message;
     elMensagem.className = 'erro';
+  } finally {
+    elBotaoReservar.disabled = false;
   }
 });
 
