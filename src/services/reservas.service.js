@@ -35,11 +35,20 @@ function reservasDaSalaNoDia(salaId, data) {
     .sort((a, b) => a.inicio.localeCompare(b.inicio));
 }
 
-// Agenda do dia de uma sala: 404 se a sala não existe, 400 se a data não vem como AAAA-MM-DD.
+// Diz se o texto é um dia real do calendário (rejeita 2026-13-45 e 2026-02-30).
+// Usa UTC só para ida e volta da data, não para comparar horários.
+function ehDataValida(data) {
+  if (!FORMATO_DATA.test(data || '')) return false;
+  const [ano, mes, dia] = data.split('-').map(Number);
+  const conferida = new Date(Date.UTC(ano, mes - 1, dia));
+  return conferida.toISOString().slice(0, 10) === data;
+}
+
+// Agenda do dia de uma sala: 404 se a sala não existe, 400 se a data não é um AAAA-MM-DD real.
 // Regra: ver docs/especificacao.md, Parte B, critérios 1 e 2.
 function agendaDoDia(salaId, data) {
   buscarSala(salaId);
-  if (!FORMATO_DATA.test(data || '')) {
+  if (!ehDataValida(data)) {
     throw new ErroValidacao('Informe a data no formato AAAA-MM-DD.');
   }
   return reservasDaSalaNoDia(salaId, data);

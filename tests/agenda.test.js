@@ -109,3 +109,10 @@ test('agenda de sala inexistente devolve 404', async () => {
   assert.equal(status, 404);
   assert.match(corpo.erro, /não encontrada/);
 });
+
+test('agenda com data que não existe no calendário devolve 400 pedindo o formato AAAA-MM-DD', async () => {
+  const { status, corpo } = await consultarAgenda(1, '2026-02-30');
+
+  assert.equal(status, 400);
+  assert.match(corpo.erro, /AAAA-MM-DD/);
+});
