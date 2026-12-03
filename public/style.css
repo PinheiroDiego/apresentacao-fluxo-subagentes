@@ -88,3 +88,20 @@ table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--borda); }
 th { color: var(--suave); font-weight: 500; }
 td.vazio { color: var(--suave); text-align: center; padding: 1.5rem; }
+
+/* Agenda do dia */
+.linha-agenda { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 0.75rem; }
+.agenda-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.horario-ocupado {
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--erro);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+}
+#agenda-mensagem { margin: 0.75rem 0 0; color: var(--suave); font-size: 0.9rem; }
+#agenda-mensagem.erro { color: var(--erro); }
+
+@media (max-width: 480px) {
+  .linha, .linha-agenda { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; }
+}

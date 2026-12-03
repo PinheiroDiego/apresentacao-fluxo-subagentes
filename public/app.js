@@ -93,6 +93,7 @@ elForm.addEventListener('submit', async (evento) => {
     elMensagem.className = 'ok';
     elForm.reset();
     renderizarReservas(await api('/api/reservas'));
+    carregarAgenda(); // definida em agenda.js: mostra o horário recém-reservado
   } catch (erro) {
     elMensagem.textContent = erro.message;
     elMensagem.className = 'erro';
