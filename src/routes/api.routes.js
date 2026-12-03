@@ -12,6 +12,11 @@ router.get('/salas', (req, res) => {
   res.json(salasService.listarSalas());
 });
 
+// GET /api/salas/:id/agenda?data=AAAA-MM-DD → reservas da sala naquele dia, por horário
+router.get('/salas/:id/agenda', (req, res) => {
+  res.json(reservasService.agendaDoDia(req.params.id, req.query.data));
+});
+
 // GET /api/reservas → todas as reservas
 router.get('/reservas', (req, res) => {
   res.json(reservasService.listarReservas());

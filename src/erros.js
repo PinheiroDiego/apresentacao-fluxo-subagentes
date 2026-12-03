@@ -9,6 +9,13 @@ class ErroValidacao extends Error {
   }
 }
 
+class ErroConflito extends Error {
+  constructor(mensagem) {
+    super(mensagem);
+    this.status = 409;
+  }
+}
+
 class ErroNaoEncontrado extends Error {
   constructor(mensagem) {
     super(mensagem);
@@ -16,4 +23,4 @@ class ErroNaoEncontrado extends Error {
   }
 }
 
-module.exports = { ErroNaoEncontrado, ErroValidacao };
+module.exports = { ErroConflito, ErroNaoEncontrado, ErroValidacao };

@@ -19,6 +19,21 @@
       <div id="salas" class="grade-salas"></div>
     </section>
 
+    <!-- Agenda do dia de uma sala (preenchida pelo agenda.js) -->
+    <section>
+      <h2>Agenda do dia</h2>
+      <div class="linha-agenda">
+        <label>Sala
+          <select id="agenda-sala"></select>
+        </label>
+        <label>Data
+          <input type="date" id="agenda-data" />
+        </label>
+      </div>
+      <ul id="agenda-lista" class="agenda-lista"></ul>
+      <p id="agenda-mensagem" role="status"></p>
+    </section>
+
     <!-- Formulário de nova reserva -->
     <section>
       <h2>Nova reserva</h2>
@@ -61,5 +76,6 @@
   </main>
 
   <script src="app.js"></script>
+  <script src="agenda.js"></script>
 </body>
 </html>
