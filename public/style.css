@@ -33,6 +33,7 @@ main {
   margin: 0 auto;
   padding: 0 1.5rem 3rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* sem isso o conteúdo largo estica a coluna além da tela */
   gap: 1.5rem;
 }
 
@@ -46,7 +47,7 @@ section h2 { margin-top: 0; font-size: 1.1rem; }
 
 .grade-salas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
   gap: 0.75rem;
 }
 .sala {
@@ -102,6 +103,7 @@ td.vazio { color: var(--suave); text-align: center; padding: 1.5rem; }
 #agenda-mensagem.erro { color: var(--erro); }
 
 @media (max-width: 480px) {
-  .linha, .linha-agenda { grid-template-columns: 1fr; }
+  .linha, .linha-agenda { grid-template-columns: minmax(0, 1fr); }
+  input, select { width: 100%; min-width: 0; }
   table { display: block; overflow-x: auto; }
 }
